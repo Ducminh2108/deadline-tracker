@@ -28,14 +28,14 @@ java Main
 Example run:
 
 ```
-1) Add assignment  2) View assignments  3) Quit
+1) Add assignment  2) View assignments  3) Mark complete  4) Quit
 Choose: 1
 Name: Homework 1
 Due date (yyyy-MM-dd): 2026-12-05
 Important? (y/n): y
 Added.
 
-1) Add assignment  2) View assignments  3) Quit
+1) Add assignment  2) View assignments  3) Mark complete  4) Quit
 Choose: 2
 [!] Homework 1 (due 2026-12-05)
 ```
@@ -47,7 +47,7 @@ Assignments are saved to `assignments.csv` in the folder you run the program fro
 - [x] View assignments sorted by what to do first
 - [x] Save and load the list from a local file
 - [x] Input validation (empty name, bad dates, commas in names)
-- [ ] Mark assignments as complete
+- [x] Mark assignments as complete
 - [ ] Edit or delete an assignment
 - [ ] Filter by class or show only what is due this week
 
