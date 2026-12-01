@@ -10,6 +10,8 @@ The program shows a menu in the terminal. You add assignments (name, due date, i
 
 Main.java handles the menu and user input, Tracker.java manages the list, sorting, and file saving, and Assignment.java represents one assignment.
 
+![System diagram](docs/system-diagram.jpg)
+
 ## Tech Stack
 - Java 17 or newer (standard library only)
 - Plain CSV file for data storage
