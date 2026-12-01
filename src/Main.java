@@ -1,6 +1,7 @@
 import java.io.IOException;
 import java.nio.file.Path;
 import java.time.LocalDate;
+import java.time.format.DateTimeParseException;
 import java.util.List;
 import java.util.Scanner;
 
@@ -41,10 +42,21 @@ public class Main {
 
     private static void addAssignment(Scanner scanner, Tracker tracker) {
         System.out.print("Name: ");
-        String name = scanner.nextLine().trim();
+        // Commas are replaced because they would break the CSV format.
+        String name = scanner.nextLine().trim().replace(",", " ");
+        if (name.isEmpty()) {
+            System.out.println("Name cannot be empty.");
+            return;
+        }
 
         System.out.print("Due date (yyyy-MM-dd): ");
-        LocalDate date = LocalDate.parse(scanner.nextLine().trim());
+        LocalDate date;
+        try {
+            date = LocalDate.parse(scanner.nextLine().trim());
+        } catch (DateTimeParseException e) {
+            System.out.println("Invalid date. Use the format 2026-12-05.");
+            return;
+        }
 
         System.out.print("Important? (y/n): ");
         boolean important = scanner.nextLine().trim().equalsIgnoreCase("y");
