@@ -20,15 +20,16 @@ public class Main {
         boolean running = true;
 
         while (running) {
-            System.out.println("\n1) Add assignment  2) View assignments  3) Quit");
+            System.out.println("\n1) Add assignment  2) View assignments  3) Mark complete  4) Quit");
             System.out.print("Choose: ");
             String choice = scanner.nextLine().trim();
 
             switch (choice) {
                 case "1" -> addAssignment(scanner, tracker);
                 case "2" -> viewAssignments(tracker);
-                case "3" -> running = false;
-                default -> System.out.println("Please enter 1, 2, or 3.");
+                case "3" -> markComplete(scanner, tracker);
+                case "4" -> running = false;
+                default -> System.out.println("Please enter 1, 2, 3, or 4.");
             }
         }
 
@@ -74,5 +75,34 @@ public class Main {
         for (Assignment a : assignments) {
             System.out.println(a);
         }
+    }
+
+    private static void markComplete(Scanner scanner, Tracker tracker) {
+        List<Assignment> sorted = tracker.getSorted();
+        if (sorted.isEmpty()) {
+            System.out.println("No assignments yet.");
+            return;
+        }
+        for (int i = 0; i < sorted.size(); i++) {
+            System.out.println((i + 1) + ") " + sorted.get(i));
+        }
+
+        System.out.print("Number to mark complete: ");
+        int number;
+        try {
+            number = Integer.parseInt(scanner.nextLine().trim());
+        } catch (NumberFormatException e) {
+            System.out.println("Please enter a number.");
+            return;
+        }
+        if (number < 1 || number > sorted.size()) {
+            System.out.println("No assignment with that number.");
+            return;
+        }
+
+        // The sorted list is a copy of the list, but it holds the same Assignment
+        // objects, so marking one here also updates the one stored in the Tracker.
+        sorted.get(number - 1).markCompleted();
+        System.out.println("Marked complete.");
     }
 }
