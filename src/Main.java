@@ -1,10 +1,20 @@
+import java.io.IOException;
+import java.nio.file.Path;
 import java.time.LocalDate;
 import java.util.List;
 import java.util.Scanner;
 
 public class Main {
+    private static final Path DATA_FILE = Path.of("assignments.csv");
+
     public static void main(String[] args) {
         Tracker tracker = new Tracker();
+        try {
+            tracker.load(DATA_FILE);
+        } catch (IOException e) {
+            System.out.println("Could not read " + DATA_FILE + ": " + e.getMessage());
+        }
+
         Scanner scanner = new Scanner(System.in);
         boolean running = true;
 
@@ -21,6 +31,11 @@ public class Main {
             }
         }
 
+        try {
+            tracker.save(DATA_FILE);
+        } catch (IOException e) {
+            System.out.println("Could not save: " + e.getMessage());
+        }
         System.out.println("Goodbye.");
     }
 
