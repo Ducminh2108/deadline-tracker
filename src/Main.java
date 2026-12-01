@@ -39,7 +39,7 @@ public class Main {
     }
 
     private static void viewAssignments(Tracker tracker) {
-        List<Assignment> assignments = tracker.getAll();
+        List<Assignment> assignments = tracker.getSorted();
         if (assignments.isEmpty()) {
             System.out.println("No assignments yet.");
             return;
