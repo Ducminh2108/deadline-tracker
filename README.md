@@ -54,4 +54,4 @@ Assignments are saved to `assignments.csv` in the folder you run the program fro
 - [ ] Filter by class or show only what is due this week
 
 ## Demo
-Video link coming soon.
+[Watch the video here](https://drive.google.com/drive/folders/1AjlyFICvr97DK7_PqwvLfke-WJL9cuX0?usp=sharing)
